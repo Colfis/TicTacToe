@@ -3,10 +3,12 @@
     color: white;
     background-color: rgb(1, 22, 39);
     text-align: center;
+    font-size: 35px;
 }
 
 #title {
     text-align: center;
+    font-size: 70px;
 }
 
 #playField {

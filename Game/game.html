@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>TicTacToe</title>
+    <link rel="stylesheet"  href="game.css">
+  </head>
+  <body>
+    <div>
+      <h1 id="title">Round 1</h1>
+      <p>Your Turn</p>
+      <img id="playField" usemap="#playingField" src="playField.png">
+      <map name="playingField">
+        <!-- Top row from left to right -->
+        <area class="rect" shape="rect" coords="0,0,108,108"  href="rawr">
+        <area class="rect" shape="rect" coords="113,0,218,108"  href="rawr">
+        <area class="rect" shape="rect" coords="223,0,332,108"  href="rawr">
+        <!-- Middle row from left to right -->
+        <area class="rect" shape="rect" coords="0,113,108,219"  href="rawr">
+        <area class="rect" shape="rect" coords="113,113,219,219"  href="rawr">
+        <area class="rect" shape="rect" coords="224,113,332,219"  href="rawr">
+        <!-- Bottom row from left to right-->
+        <area class="rect" shape="rect" coords="0,224,108,329"  href="rawr">
+        <area class="rect" shape="rect" coords="113,224,218,329"  href="rawr">
+        <area class="rect" shape="rect" coords="224,224,332,329"  href="rawr">
+      </map>
+    </div>
+    <script src="game.js"></script>
+  </body>
+</html>
