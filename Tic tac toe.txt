@@ -1,0 +1,10 @@
+player vs pc
+player vs player
+add favicon for tictactoe
+add login no backend yet but later with json (add action to form submit thingy) (toggle pass visibility)
+add classes for diff fields top left top mid top right usw
+maybe add wins / looses to specific player with login in json 
+borderl left right bot top class css thing 
+
+later on maybe add pc vs player thing and different grids maybe page between login and game to set stuff like grid size usw
+!!!!! issue make vertical nbars responsive on login page
