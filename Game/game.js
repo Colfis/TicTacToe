@@ -7,46 +7,7 @@ function handleClick(areaPos) {
     const img = document.createElement("img");
     img.style.position = "absolute";
     img.src = xo;
-    switch (areaPos) {
-        case "Top Left":
-          img.style.left = "45.1%";
-          img.style.bottom = "72%";
-          break;
-        case "Top Middle":
-          img.style.left = "48.4%";
-          img.style.bottom = "72%";
-          break;
-        case "Top Right":
-          img.style.left = "51.7%";
-          img.style.bottom = "72%";
-          break;
-        case "Mid Left":
-          img.style.left = "45.1%";
-          img.style.bottom = "63.2%";
-          break;
-        case "Mid Middle":
-          img.style.left = "48.4%";
-          img.style.bottom = "63.2%";
-          break;
-        case "Mid Right":
-          img.style.left = "51.7%";
-          img.style.bottom = "63.2%";
-          break;
-        case "Bot Left":
-          img.style.left = "45.1%";
-          img.style.bottom = "54.4%";
-          break;
-        case "Bot Middle":
-          img.style.left = "48.4%";
-          img.style.bottom = "54.4%";
-          break;
-        case "Bot Right":
-          img.style.left = "51.7%";
-          img.style.bottom = "54.4%";
-          break;
-    } 
       count++;
-      document.body.appendChild(img);
       NextTurn();
     }
 
