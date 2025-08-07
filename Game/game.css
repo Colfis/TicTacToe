@@ -6,6 +6,11 @@
     font-size: 35px;
 }
 
+#game-board {
+  position: relative;
+
+}
+
 #title {
     text-align: center;
     font-size: 70px;
