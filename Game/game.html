@@ -1,39 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>TicTacToe</title>
-    <link rel="stylesheet"  href="game.css">
-  </head>
-  <body>
-    <div>
-      <h1 id="title">Round 1</h1>
-      <p id="turn">Your Turn #1</p>
-      <img id="playField" usemap="#playingField" src="playField.png">
-      <!-- Image Map to make Field Clickable -->
-      <map name="playingField">
-        <!-- Top row from left to right -->
-        <div id="firstRow">
-          <area class="rect" shape="rect" coords="0,0,108,108"    href="javascript:void(0);" onclick="handleClick('Top Left')">
-          <area class="rect" shape="rect" coords="113,0,218,108"  href="javascript:void(0);" onclick="handleClick('Top Middle')">
-          <area class="rect" shape="rect" coords="223,0,332,108"  href="javascript:void(0);" onclick="handleClick('Top Right')">
-        </div>
-        <!-- Middle row from left to right -->
-        <div id="secondRow">
-          <area class="rect" shape="rect" coords="0,113,108,219"    href="javascript:void(0);" onclick="handleClick('Mid Left')">
-          <area class="rect" shape="rect" coords="113,113,219,219"  href="javascript:void(0);" onclick="handleClick('Mid Middle')">
-          <area class="rect" shape="rect" coords="224,113,332,219"  href="javascript:void(0);" onclick="handleClick('Mid Right')">
-        </div>
-        <!-- Bottom row from left to right-->
-        <div id="thirdRow">
-          <area class="rect" shape="rect" coords="0,224,108,329"    href="javascript:void(0);" onclick="handleClick('Bot Left')">
-          <area class="rect" shape="rect" coords="113,224,218,329"  href="javascript:void(0);" onclick="handleClick('Bot Middle')">
-          <area class="rect" shape="rect" coords="224,224,332,329"  href="javascript:void(0);" onclick="handleClick('Bot Right')">
-        </div>
-      </map>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tic Tac Toe</title>
+  <link rel="stylesheet" href="game.css" />
+</head>
+<body>
+  <div>
+    <h1 id="title">Round 1</h1>
+    <p id="turn">Your Turn #1</p>
+
+    <div class="board">
+      <div class="cell" id="Top Left"></div>
+      <div class="cell" id="Top Middle"></div>
+      <div class="cell" id="Top Right"></div>
+      <div class="cell" id="Mid Left"></div>
+      <div class="cell" id="Mid Middle"></div>
+      <div class="cell" id="Mid Right"></div>
+      <div class="cell" id="Bot Left"></div>
+      <div class="cell" id="Bot Middle"></div>
+      <div class="cell" id="Bot Right"></div>
     </div>
-    <script src="game.js"></script>
-  </body>
+  </div>
+
+  <script src="game.js"></script>
+</body>
 </html>
