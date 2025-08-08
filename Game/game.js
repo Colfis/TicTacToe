@@ -20,9 +20,8 @@ function handleClick(areaPos) {
     for (let i = 0; i < board.length; i++) {
       board[i].removeAttribute("onclick");
       board[i].style.cursor = "auto";
+    }
   }
-}
-
 }
 
 const NextTurn = () => {
