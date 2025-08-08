@@ -10,7 +10,7 @@
   </head>
   <body>
     <h1 id="title">Colins Tic Tac Toe</h1>
-    <form action="../Game/game.html">
+    <form action="" method="post">
       <div class="group">
         <span class="userPrompt">Please Enter your Username</span>
         <input type="text" placeholder="Enter your Username Here" class="inputBox" required />
@@ -27,3 +27,10 @@
     <script src="LogInPage.js"></script>
   </body>
 </html>
+
+<?php require("register.class.php") ?>
+<?php
+if(isset($_POST['submit'])){
+    $user = new RegisterUser($_POST['username'], $_POST['password']);
+}
+?>
