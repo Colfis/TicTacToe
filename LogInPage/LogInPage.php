@@ -21,16 +21,21 @@
         <input type="password" placeholder="Enter your Password Here" class="inputBox" required />
       </div>
 
-      <button type="submit" class="submitBox">Submit</button>
+      <a class="submitBox" href="../RegisterPage/Register.html">
+          <input type="button" class="submitBox"  value="Register Now!" style="color: green"></input>
+      </a>
+
+      <button type="submit" class="submitBox" style="color: red">Submit</button>
     </form>
 
     <script src="LogInPage.js"></script>
   </body>
 </html>
 
-<?php require("register.class.php") ?>
+
 <?php
+/* /*<?php require("register.class.php") ?>
 if(isset($_POST['submit'])){
     $user = new RegisterUser($_POST['username'], $_POST['password']);
-}
+}*/
 ?>

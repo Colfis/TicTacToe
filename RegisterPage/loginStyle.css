@@ -1,0 +1,75 @@
+* {
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    background-color: rgb(1, 22, 39);
+}
+
+#title {
+    display: block;
+    text-align: center;
+    font-size: 70px;
+    margin-bottom: 0px;
+    padding: 0px;
+}
+
+#login {
+    text-align: center;
+    font-size: 40px;
+}
+
+.title-text {
+    padding-left: 20px; 
+    display: inline-block;
+    margin: 0px;
+}
+
+#borderSpan {
+    border: 25px solid gray;
+    padding: 5px;
+}
+
+
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    margin: 50px auto;
+    width: max-content;
+    gap: 25px;
+}
+
+.group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.userPrompt {
+    padding-left: 20px;
+    font-size: 18px;
+}
+
+.inputBox {
+    height: 30px;
+    width: 300px;
+    padding: 5px;
+    font-size: 16px;
+    color: black;
+    background-color: white;
+    border-radius: 3px;
+    border: none;
+}
+
+.submitBox {
+    height: 40px;
+    color: gray;
+    background-color: white;
+    border-radius: 5px;
+    padding: 0 20px;
+    font-size: 16px;
+    border: none;
+    align-self: center;
+}
+
