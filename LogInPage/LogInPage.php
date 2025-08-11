@@ -1,3 +1,24 @@
+<?php
+
+if (isset($_POST['submit'])) {
+    $user = $_POST['username'];
+    $pass = $_POST['password'];
+    $path = 'users.json';
+    $jsonString = file_get_contents($path);
+    $jsonData = json_decode($jsonString, true);
+    header("location:../Game/game.html");
+    $stuff = array_keys($jsonData);
+    if (array_key_exists($user, $jsonData)) {
+        if(password_verify($pass, $jsonData[$user]['password'])) {
+            echo "<p text-align='center'>Successfully logged in as " . $user . "</p><br>";
+            header("location:../Game/game.html");
+            exit;
+        } else {
+            echo "Wrong password or username";
+        }
+    }};
+?>
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -32,23 +53,3 @@
     <script src="LogInPage.js"></script>
   </body>
 </html>
-
-
-<?php
-
-if (isset($_POST['submit'])) {
-    $user = $_POST['username'];
-    $pass = $_POST['password'];
-    $path = 'users.json';
-    $jsonString = file_get_contents($path);
-    $jsonData = json_decode($jsonString, true);
-
-    $stuff = array_keys($jsonData);
-    if (array_key_exists($user, $jsonData)) {
-        if(password_verify($pass, $jsonData[$user]['password'])) {
-            echo "Successfully logged in as " . $user . "<br>";
-        } else {
-            echo "Wrong password or username";
-        }
-}};
-?>
