@@ -13,19 +13,20 @@
     <form action="" method="post">
       <div class="group">
         <span class="userPrompt">Please Enter your Username</span>
-        <input type="text" placeholder="Enter your Username Here" class="inputBox" required />
+        <input type="text" name="username" placeholder="Enter your Username Here" class="inputBox" required />
       </div>
 
       <div class="group">
         <span class="userPrompt">Please Enter your Password</span>
-        <input type="password" placeholder="Enter your Password Here" class="inputBox" required />
+        <input type="password" name="password" placeholder="Enter your Password Here" class="inputBox" required />
       </div>
 
-      <a class="submitBox" href="../RegisterPage/Register.html">
-          <input type="button" class="submitBox"  value="Register Now!" style="color: green"></input>
-      </a>
 
-      <button type="submit" class="submitBox" style="color: red">Submit</button>
+      <button type="submit" class="submitBox" name="submit" style="color: red">Submit</button>
+
+      <a class="submitBox" href="../RegisterPage/Register.php">
+          <input type="button"  class="submitBox" value="Register Now!"  style="color: green"></input>
+      </a>
     </form>
 
     <script src="LogInPage.js"></script>
@@ -34,8 +35,20 @@
 
 
 <?php
-/* /*<?php require("register.class.php") ?>
-if(isset($_POST['submit'])){
-    $user = new RegisterUser($_POST['username'], $_POST['password']);
-}*/
+
+if (isset($_POST['submit'])) {
+    $user = $_POST['username'];
+    echo $user;
+    echo "hi";
+    $path = 'users.json';
+    $jsonString = file_get_contents($path);
+    $jsonData = json_decode($jsonString, true);
+
+    if (in_array($user, $jsonData)) {
+
+    }
+    print_r($jsonData);
+}
+
+
 ?>
