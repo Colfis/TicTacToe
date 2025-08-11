@@ -1,3 +1,51 @@
+<?php
+if (isset($_POST['register'])) {
+    $username = trim($_POST['username']);
+    $password = $_POST['password'];
+    $error = "";
+    // Basic input validation
+    if (strlen($username) < 3) {
+        echo  "<p style='text-align: center'>Username must be at least 3 characters long.</p><br>";
+        die();
+    } else if (strlen($password) < 6) {
+        echo "<p style='text-align: center'>Password must be at least 6 characters long.</p><br>";
+        die();
+    }
+
+    // Hashing password
+    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+    // Storing User
+    storeUser($username, $hashedPassword);
+    //echo "<p style='text-align: center'>User registered successfully.</p>";
+    header("location:../LogInPage/LogInPage.php");
+    exit;
+}
+
+function storeUser($username, $hashedPassword) {
+    $filePath = '../LogInPage/users.json';
+
+    // Load existing data or initialize empty array
+    if (file_exists($filePath)) {
+        $data = json_decode(file_get_contents($filePath), true);
+    } else {
+        $data = [];
+    }
+
+    $nextId = !empty($data) ? end($data)['user-id'] + 1 : 1;
+
+    // Add the user to data array
+    $data[$username] = [
+        'user-id' => $nextId,
+        'username' => $username,
+        'password' => $hashedPassword
+    ];
+
+    // Encode and save the updated data
+    $jsonData = json_encode($data, JSON_PRETTY_PRINT);
+    file_put_contents($filePath, $jsonData);
+}
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,52 +75,3 @@
 <script src="LogInPage.js"></script>
 </body>
 </html>
-
-<?php
-if (isset($_POST['register'])) {
-    $username = trim($_POST['username']);
-    $password = $_POST['password'];
-    $error = "";
-    // Basic input validation
-    if (strlen($username) < 3) {
-        echo  "<p style='text-align: center'>Username must be at least 3 characters long.</p><br>";
-        die();
-    } else if (strlen($password) < 6) {
-        echo "<p style='text-align: center'>Password must be at least 6 characters long.</p><br>";
-        die();
-    }
-
-    // Hash password
-    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-    echo $hashedPassword;
-    // Storing User
-    storeUser($username, $hashedPassword);
-    echo "<p style='text-align: center'>User registered successfully.</p>";
-}
-
-function storeUser($username, $hashedPassword) {
-    // Define the file path
-    $filePath = '../LogInPage/users.json';
-
-    // Load existing data or initialize empty array
-    if (file_exists($filePath)) {
-        $data = json_decode(file_get_contents($filePath), true);
-    } else {
-        $data = [];
-    }
-
-    $nextId = !empty($data) ? end($data)['user-id'] + 1 : 1;
-
-    // Add the user to data array
-    $data[$username] = [
-        'user-id' => $nextId,
-        'username' => $username,
-        'password' => $hashedPassword
-    ];
-
-    // Encode and save the updated data
-    $jsonData = json_encode($data, JSON_PRETTY_PRINT);
-    file_put_contents($filePath, $jsonData);
-}
-
-?>

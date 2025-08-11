@@ -8,5 +8,20 @@
         "user-id": 2,
         "username": "dermuno",
         "password": "$2y$12$pTMWZqEExa1JwUMnHIheM.zzB0jJIg7EUU7VkPEQhLUuI3lW3Ek\/a"
+    },
+    "chris": {
+        "user-id": 3,
+        "username": "chris",
+        "password": "$2y$12$fuqgzoZfF1FpIhx65M53kOJlGxisQsEeGWeu2v4f5xKA6UTKWBOt2"
+    },
+    "chrissey": {
+        "user-id": 4,
+        "username": "chrissey",
+        "password": "$2y$12$3OLWCNsFf5U9\/TcQP1hER.g7RgutnrytzokpD5y2A2vM3RYddbLxO"
+    },
+    "colino": {
+        "user-id": 7,
+        "username": "colino",
+        "password": "$2y$12$daFXoWYYZSTo25Fj.STcR.B5eOniEPnTg3\/Wk1UUZ1nHOOi\/BKqQK"
     }
 }
