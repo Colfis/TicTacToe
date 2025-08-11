@@ -44,7 +44,7 @@ if (isset($_POST['register'])) {
 
     // Hash password
     $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-
+    echo $hashedPassword;
     // Storing User
     storeUser($username, $hashedPassword);
     echo "<p style='text-align: center'>User registered successfully.</p>";
@@ -54,22 +54,25 @@ function storeUser($username, $hashedPassword) {
     // Define the file path
     $filePath = '../LogInPage/users.json';
 
+    // Load existing data or initialize empty array
     if (file_exists($filePath)) {
         $data = json_decode(file_get_contents($filePath), true);
     } else {
         $data = [];
     }
 
-    $nextId = !empty($data) ? end($data)['id'] + 1 : 1;
+    $nextId = !empty($data) ? end($data)['user-id'] + 1 : 1;
 
-    // Store User
-    $data[] = [
+    // Add the user to data array
+    $data[$username] = [
         'user-id' => $nextId,
         'username' => $username,
         'password' => $hashedPassword
     ];
 
-    // Write the updated data to  file
-    file_put_contents($filePath, json_encode($data, JSON_PRETTY_PRINT));
+    // Encode and save the updated data
+    $jsonData = json_encode($data, JSON_PRETTY_PRINT);
+    file_put_contents($filePath, $jsonData);
 }
+
 ?>

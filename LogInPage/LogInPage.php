@@ -38,17 +38,16 @@
 
 if (isset($_POST['submit'])) {
     $user = $_POST['username'];
-    echo $user;
-    echo "hi";
+    $pass = $_POST['password'];
     $path = 'users.json';
     $jsonString = file_get_contents($path);
     $jsonData = json_decode($jsonString, true);
 
     if (in_array($user, $jsonData)) {
-
-    }
-    print_r($jsonData);
-}
-
-
+        if(password_verify($pass, $jsonData[$user['password']])) {
+            echo "Successfully logged in";
+        } else {
+            echo "Wrong password or username";
+        }
+}};
 ?>

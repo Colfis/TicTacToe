@@ -1,7 +1,12 @@
-[
-    {
+{
+    "colin": {
         "user-id": 1,
-        "username": "blabla",
-        "password": "$2y$12$VuZm7Ii8axoPAUKHPIjTw.GDA\/FLRj0PmKeaxv2WiYIdsXVoh2p66"
+        "username": "colin",
+        "password": "$2y$12$RPk7SV9uZX98m3uGKQ0fnO2laBYhpSSn\/R2hAAgC9UzEEFklXcLDm"
+    },
+    "dermuno": {
+        "user-id": 2,
+        "username": "dermuno",
+        "password": "$2y$12$pTMWZqEExa1JwUMnHIheM.zzB0jJIg7EUU7VkPEQhLUuI3lW3Ek\/a"
     }
-]
+}
