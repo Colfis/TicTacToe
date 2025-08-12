@@ -2,32 +2,25 @@
 if (isset($_POST['register'])) {
     $username = trim($_POST['username']);
     $password = $_POST['password'];
+    $hashedPassword = "";
     $error = "";
-    // Basic input validation
-    if (strlen($username) < 3) {
-        echo  "<p style='text-align: center'>Username must be at least 3 characters long.</p><br>";
-        die();
-    } else if (strlen($password) < 6) {
-        echo "<p style='text-align: center'>Password must be at least 6 characters long.</p><br>";
-        die();
+    // Storing User and redirecting
+    if (validateAndHash($username, $password) && storeUser($username, $hashedPassword) && !$error) {
+        header('Location: ../LogInPage/LogInPage.php');
+        exit;
     }
-
-    // Hashing password
-    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-    // Storing User
-    storeUser($username, $hashedPassword);
-    //echo "<p style='text-align: center'>User registered successfully.</p>";
-    header("location:../LogInPage/LogInPage.php");
-    exit;
 }
 
 function storeUser($username, $hashedPassword) {
     $filePath = '../LogInPage/users.json';
-
-    // Load existing data or initialize empty array
+    global $error;
+    // Load existing data or init empty array
     if (file_exists($filePath)) {
         $data = json_decode(file_get_contents($filePath), true);
-    } else {
+        if (array_key_exists($username, $data)) {
+            $error .= "a user with that name already exists. Please Choose a other Name";
+            return false;
+        } } else {
         $data = [];
     }
 
@@ -43,9 +36,32 @@ function storeUser($username, $hashedPassword) {
     // Encode and save the updated data
     $jsonData = json_encode($data, JSON_PRETTY_PRINT);
     file_put_contents($filePath, $jsonData);
+    return true;
 }
 
+function validateAndHash($username, $password) {
+    global $error;
+    global $hashedPassword;
+    // Basic input validation
+    if (strlen($username) < 3) {
+        if (strlen($password) < 6) {
+            $error .= "Username must be at least 3 characters long. and Password must be at least 6 characters long";
+            return false;
+        } else {
+            $error .= "Username must be at least 3 characters long.";
+            return false;
+        }}
+
+    if (strlen($password) < 6) {
+            $error .= "Password must be at least 6 characters long.";
+    } else {
+        //Hashing pass
+        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+        return $hashedPassword;
+    }
+}
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -72,6 +88,11 @@ function storeUser($username, $hashedPassword) {
     <button type="submit" class="submitBox"  name="register" style="color: red">Submit</button>
 </form>
 
+<?php
+global $error;
+    echo "<p style='text-align: center'>$error</p>";
+?>
 <script src="LogInPage.js"></script>
 </body>
 </html>
+

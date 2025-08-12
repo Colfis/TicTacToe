@@ -6,17 +6,18 @@ if (isset($_POST['submit'])) {
     $path = 'users.json';
     $jsonString = file_get_contents($path);
     $jsonData = json_decode($jsonString, true);
-    header("location:../Game/game.html");
     $stuff = array_keys($jsonData);
+    $error = "";
+
     if (array_key_exists($user, $jsonData)) {
         if(password_verify($pass, $jsonData[$user]['password'])) {
-            echo "<p text-align='center'>Successfully logged in as " . $user . "</p><br>";
-            header("location:../Game/game.html");
+            header('Location: ../Game/game.html');
             exit;
-        } else {
-            echo "Wrong password or username";
         }
-    }};
+    } else {
+        $error .= "Wrong password or username";
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -49,7 +50,10 @@ if (isset($_POST['submit'])) {
           <input type="button"  class="submitBox" value="Register Now!"  style="color: green"></input>
       </a>
     </form>
-
+    <?php
+    global $error;
+    echo "<p style='text-align: center'>$error</p>";
+    ?>
     <script src="LogInPage.js"></script>
   </body>
 </html>
