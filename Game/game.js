@@ -16,16 +16,15 @@ function handleClick(areaPos) {
   count++;
   NextTurn();
   if (WinCheck(areaPos)) {
+    //Removing onclick attributes
     const board = document.getElementsByClassName("cell");
     for (let i = 0; i < board.length; i++) {
       board[i].removeAttribute("onclick");
       board[i].style.cursor = "auto";
     }
-    const resetBtn = document.createElement("button");
-    resetBtn.id = "resetBtn";
-    resetBtn.value = "Reset";
-    resetBtn.addEventListener("click", () => {})
-    document.getElementById("resetBtn").appendChild(resetBtn);
+    document.getElementById("resetBtn").style.visibility = "visible";
+
+
   }
 }
 
@@ -34,7 +33,7 @@ const NextTurn = () => {
   if (count % 2 == 0) {
     turn.innerText = `Opponents Turn #${count}`;
     turn.style.color = "blue";
-    return;
+
   } else {
     turn.innerText = `Your Turn #${count}`;
     turn.style.color = "red";

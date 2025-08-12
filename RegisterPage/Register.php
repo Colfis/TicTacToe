@@ -29,6 +29,7 @@ function storeUser($username, $hashedPassword) {
     // Add the user to data array
     $data[$username] = [
         'user-id' => $nextId,
+        'wins' => "0",
         'username' => $username,
         'password' => $hashedPassword
     ];

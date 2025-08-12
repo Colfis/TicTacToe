@@ -96,7 +96,7 @@
         ></div>
       </div>
     </div>
-    <div id="resetBtn"></div>
+    <input  type="button" id="resetBtn" value="Play another Round" style="color: #00111f; visibility: hidden"/>
     <script src="game.js"></script>
   </body>
 </html>
