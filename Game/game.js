@@ -1,6 +1,19 @@
 var count = 1;
+var round = document.getElementById("title");
+var roundCount = 1;
 var redLog = [];
 var blueLog = [];
+var turn = document.getElementById("turn");
+var TOP_LEFT = "TopLeft";
+var TOP_MIDDLE = "TopMiddle";
+var TOP_RIGHT = "TopRight";
+var MID_LEFT = "MidLeft";
+var MID_MIDDLE = "MidMiddle";
+var BOT_LEFT = "BotLeft";
+var MID_RIGHT = "MidRight";
+var BOT_MIDDLE = "BotMiddle";
+var BOT_RIGHT = "BotRight";
+
 
 function handleClick(areaPos) {
   const xo = count % 2 === 0 ? "url(O.png)" : "url(X.png)";
@@ -15,6 +28,7 @@ function handleClick(areaPos) {
   img.src = xo;
   count++;
   NextTurn();
+  //Checking if Won
   if (WinCheck(areaPos)) {
     //Removing onclick attributes
     const board = document.getElementsByClassName("cell");
@@ -22,18 +36,15 @@ function handleClick(areaPos) {
       board[i].removeAttribute("onclick");
       board[i].style.cursor = "auto";
     }
+    //Making Play Again Button visible
     document.getElementById("resetBtn").style.visibility = "visible";
-
-
   }
 }
 
 const NextTurn = () => {
-  var turn = document.getElementById("turn");
-  if (count % 2 == 0) {
+  if (count % 2 === 0) {
     turn.innerText = `Opponents Turn #${count}`;
     turn.style.color = "blue";
-
   } else {
     turn.innerText = `Your Turn #${count}`;
     turn.style.color = "red";
@@ -46,6 +57,7 @@ const WinCheck = (areaPos) => {
   if (count === 10) {
     turn.innerText = "Draw";
     turn.style.color = "purple";
+    document.getElementById("resetBtn").style.visibility = "visible";
   }
 
   //Deciding on Which count to use based on count modulo
@@ -55,14 +67,14 @@ const WinCheck = (areaPos) => {
   playerLog.push(areaPos);
 
   const winningCombs = [
-    ["TopLeft", "TopMiddle", "TopRight"],
-    ["MidLeft", "MidMiddle", "MidRight"],
-    ["BotLeft", "BotMiddle", "BotRight"],
-    ["TopLeft", "MidLeft", "BotLeft"],
-    ["TopMiddle", "MidMiddle", "BotMiddle"],
-    ["TopRight", "MidRight", "BotRight"],
-    ["TopLeft", "MidMiddle", "BotRight"],
-    ["BotLeft", "MidMiddle", "TopRight"],
+    [TOP_LEFT, TOP_MIDDLE, TOP_RIGHT],
+    [MID_LEFT, MID_MIDDLE, MID_RIGHT],
+    [BOT_LEFT, BOT_MIDDLE, BOT_RIGHT],
+    [TOP_LEFT, MID_LEFT, BOT_LEFT],
+    [TOP_MIDDLE, MID_MIDDLE, BOT_MIDDLE],
+    [TOP_RIGHT, MID_RIGHT, BOT_RIGHT],
+    [TOP_LEFT, MID_MIDDLE, BOT_RIGHT],
+    [BOT_LEFT, MID_MIDDLE, TOP_RIGHT],
   ];
 
   //Checking if player won with log
@@ -74,3 +86,33 @@ const WinCheck = (areaPos) => {
     }
   }
 };
+
+//Resetting function resetting values and cells
+function resetGame() {
+  const board = document.getElementsByClassName("cell");
+  redLog = [];
+  blueLog = [];
+  count = 1;
+  roundCount++;
+  round.innerHTML = `Round ${roundCount}`;
+  const boardLayout = [
+    TOP_LEFT,
+    TOP_MIDDLE,
+    TOP_RIGHT,
+    MID_LEFT,
+    MID_MIDDLE,
+    MID_RIGHT,
+    BOT_LEFT,
+    BOT_MIDDLE,
+    BOT_RIGHT,
+  ];
+  for (let i = 0; i < board.length; i++) {
+    board[i].setAttribute("onclick", `handleClick('${boardLayout[i]}')`);
+    board[i].style.backgroundImage = "none";
+    board[i].style.cursor = "pointer";
+    document.getElementById("resetBtn").style.visibility = "hidden";
+    turn.innerText = `Your Turn #${count}`;
+    turn.style.color = "red";
+
+  }
+}

@@ -11,7 +11,8 @@ if (isset($_POST['register'])) {
     }
 }
 
-function storeUser($username, $hashedPassword) {
+function storeUser($username, $hashedPassword)
+{
     $filePath = '../LogInPage/users.json';
     global $error;
     // Load existing data or init empty array
@@ -20,7 +21,8 @@ function storeUser($username, $hashedPassword) {
         if (array_key_exists($username, $data)) {
             $error .= "a user with that name already exists. Please Choose a other Name";
             return false;
-        } } else {
+        }
+    } else {
         $data = [];
     }
 
@@ -40,7 +42,8 @@ function storeUser($username, $hashedPassword) {
     return true;
 }
 
-function validateAndHash($username, $password) {
+function validateAndHash($username, $password)
+{
     global $error;
     global $hashedPassword;
     // Basic input validation
@@ -51,16 +54,18 @@ function validateAndHash($username, $password) {
         } else {
             $error .= "Username must be at least 3 characters long.";
             return false;
-        }}
+        }
+    }
 
     if (strlen($password) < 6) {
-            $error .= "Password must be at least 6 characters long.";
+        $error .= "Password must be at least 6 characters long.";
     } else {
         //Hashing pass
         $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
         return $hashedPassword;
     }
 }
+
 ?>
 
 <!DOCTYPE html>
@@ -78,20 +83,20 @@ function validateAndHash($username, $password) {
 <form action="" method="post">
     <div class="group">
         <span class="userPrompt">Please Enter your Username</span>
-        <input type="text" name="username" placeholder="Enter your Username Here" class="inputBox" required />
+        <input type="text" name="username" placeholder="Enter your Username Here" class="inputBox" required/>
     </div>
 
     <div class="group">
         <span class="userPrompt">Please Enter your Password</span>
-        <input type="password" name="password" placeholder="Enter your Password Here" class="inputBox" required />
+        <input type="password" name="password" placeholder="Enter your Password Here" class="inputBox" required/>
     </div>
 
-    <button type="submit" class="submitBox"  name="register" style="color: red">Submit</button>
+    <button type="submit" class="submitBox" name="register" style="color: red">Submit</button>
 </form>
 
 <?php
 global $error;
-    echo "<p style='text-align: center'>$error</p>";
+echo "<p style='text-align: center'>$error</p>";
 ?>
 <script src="LogInPage.js"></script>
 </body>

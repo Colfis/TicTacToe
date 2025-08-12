@@ -1,7 +1,14 @@
 {
     "colin": {
         "user-id": 1,
+        "wins": "0",
         "username": "colin",
-        "password": "$2y$12$mMeiRAOnoBbgKaog4ZpN6eaqh2XlDPcFLOHJ3DQxTqraNjgPkhkui"
+        "password": "$2y$12$wiH0sYSmnLe2u5CHBH2DGuLC\/uXIB4fS1MAoIKRqQaV7p33MtFQka"
+    },
+    "Alex": {
+        "user-id": 2,
+        "wins": "0",
+        "username": "Alex",
+        "password": "$2y$12$sd8VSPM4jWzx\/I3VcJrpQuKNeCiVKLd6hjMy4ls.TKEVWL7aojvAC"
     }
 }
