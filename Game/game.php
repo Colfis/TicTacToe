@@ -1,3 +1,8 @@
+<?php
+    $user = htmlspecialchars($_SERVER['QUERY_STRING']);
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -9,8 +14,9 @@
   </head>
   <body>
     <div>
-      <h1 id="title">Round 1</h1>
-      <p id="turn">Your Turn #1</p>
+     <h1 id="title">Round 1</h1>
+        <p id="welcome" style="font-size: 30px">Welcome <?=$user?></p>
+        <p id="turn">Your Turn #1</p>
 
       <div class="board">
         <div
@@ -90,7 +96,7 @@
         ></div>
       </div>
     </div>
-
+    <div id="resetBtn"></div>
     <script src="game.js"></script>
   </body>
 </html>

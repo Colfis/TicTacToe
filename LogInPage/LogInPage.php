@@ -1,9 +1,10 @@
 <?php
 
 if (isset($_POST['submit'])) {
-    $user = $_POST['username'];
+    $user = htmlspecialchars($_POST['username']);
     $pass = $_POST['password'];
     $path = 'users.json';
+
     $jsonString = file_get_contents($path);
     $jsonData = json_decode($jsonString, true);
     $stuff = array_keys($jsonData);
@@ -11,7 +12,7 @@ if (isset($_POST['submit'])) {
 
     if (array_key_exists($user, $jsonData)) {
         if(password_verify($pass, $jsonData[$user]['password'])) {
-            header('Location: ../Game/game.html');
+            header('Location: ../Game/game.php?'. $user);
             exit;
         }
     } else {

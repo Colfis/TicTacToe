@@ -3,15 +3,5 @@
         "user-id": 1,
         "username": "colin",
         "password": "$2y$12$mMeiRAOnoBbgKaog4ZpN6eaqh2XlDPcFLOHJ3DQxTqraNjgPkhkui"
-    },
-    "michael": {
-        "user-id": 2,
-        "username": "michael",
-        "password": "$2y$12$z0dh.Uc6khOLbo0KnY7wvuqbH.6EEeg7GD8DRDirBi8QKbJI02aNW"
-    },
-    "michaell": {
-        "user-id": 3,
-        "username": "michaell",
-        "password": "$2y$12$o\/aSucqQWI16mqpgeffCQeJRuOBWR\/82kK2FAj8lxX77E\/05IJ1.K"
     }
 }

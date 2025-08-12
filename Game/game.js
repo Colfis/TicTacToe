@@ -5,7 +5,7 @@ var blueLog = [];
 function handleClick(areaPos) {
   const xo = count % 2 === 0 ? "url(O.png)" : "url(X.png)";
 
-  clickedArea = document.getElementById(areaPos);
+  const clickedArea = document.getElementById(areaPos);
   clickedArea.style.backgroundImage = xo;
   clickedArea.removeAttribute("onclick");
   clickedArea.style.cursor = "auto";
@@ -21,6 +21,11 @@ function handleClick(areaPos) {
       board[i].removeAttribute("onclick");
       board[i].style.cursor = "auto";
     }
+    const resetBtn = document.createElement("button");
+    resetBtn.id = "resetBtn";
+    resetBtn.value = "Reset";
+    resetBtn.addEventListener("click", () => {})
+    document.getElementById("resetBtn").appendChild(resetBtn);
   }
 }
 
@@ -36,6 +41,7 @@ const NextTurn = () => {
   }
 };
 
+//Checking win based on log where all positions are addet to
 const WinCheck = (areaPos) => {
   //Draw Condition
   if (count === 10) {
@@ -43,6 +49,7 @@ const WinCheck = (areaPos) => {
     turn.style.color = "purple";
   }
 
+  //Deciding on Which count to use based on count modulo
   const isRedTurn = count % 2 === 0;
   const playerLog = isRedTurn ? redLog : blueLog;
 
