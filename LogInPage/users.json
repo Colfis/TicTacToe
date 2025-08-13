@@ -1,14 +1,22 @@
 {
-    "colin": {
+    "nuxondra": {
         "user-id": 1,
-        "wins": "0",
-        "username": "colin",
-        "password": "$2y$12$wiH0sYSmnLe2u5CHBH2DGuLC\/uXIB4fS1MAoIKRqQaV7p33MtFQka"
+        "username": "nuxondra",
+        "password": "$2y$12$SNJWDlIowlzVMbyby1qlru6fKtYIMQBpV3ujqFpVV08ATVmSE3.eO"
     },
-    "Alex": {
+    "dea": {
         "user-id": 2,
-        "wins": "0",
-        "username": "Alex",
-        "password": "$2y$12$sd8VSPM4jWzx\/I3VcJrpQuKNeCiVKLd6hjMy4ls.TKEVWL7aojvAC"
+        "username": "dea",
+        "password": "$2y$12$XyTQ4glm2Sk6.1ilyuptUuUFppzhTBCagsYiJemY0nf3Rt.iuHI6u"
+    },
+    "deadae": {
+        "user-id": 3,
+        "username": "deadae",
+        "password": "$2y$12$AA6PMhDFh1\/9ZlOJXBq3WOr1pqkwNsocZK8g0.xjMA\/NEci4gjdBq"
+    },
+    "Colinono": {
+        "user-id": 4,
+        "username": "Colinono",
+        "password": "$2y$12$tWTm.b3gfZr7EFd0aB\/LmuHH.1j4C8TuNWZcpcYzTG2P\/BQFFOszO"
     }
 }

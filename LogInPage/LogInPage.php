@@ -7,14 +7,13 @@ if (isset($_POST['submit'])) {
 
     $jsonString = file_get_contents($path);
     $jsonData = json_decode($jsonString, true);
-    $stuff = array_keys($jsonData);
-    $error = "dad";
+    $error = "";
 
     if (array_key_exists($user, $jsonData) && (password_verify($pass, $jsonData[$user]['password']))) {
         header('Location: ../Game/game.php?' . $user);
         exit;
     } else {
-        return $error .= "Wrong password or username";
+        $error .= "Wrong password or username";
     }
 }
 ?>

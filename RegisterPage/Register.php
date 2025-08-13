@@ -31,7 +31,7 @@ function storeUser($username, $hashedPassword)
     // Add the user to data array
     $data[$username] = [
         'user-id' => $nextId,
-        'wins' => "0",
+        //'wins' => "0",
         'username' => $username,
         'password' => $hashedPassword
     ];
@@ -58,12 +58,17 @@ function validateAndHash($username, $password)
     }
 
     if (strlen($password) < 6) {
-        $error .= "Password must be at least 6 characters long.";
+        $error .= "<br>Password must be at least 6 characters long.";
     } else {
         //Hashing pass
         $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
         return $hashedPassword;
     }
+
+    //if (!preg_match('/[#$%^&*()+=\-\[\]\';,.\/{}|":<>?~\\\\]/', $password)) {
+       // $error .= "and  must contain atleast one special character";
+       // return false;
+    //}
 }
 
 ?>

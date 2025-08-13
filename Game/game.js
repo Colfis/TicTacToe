@@ -14,7 +14,6 @@ var MID_RIGHT = "MidRight";
 var BOT_MIDDLE = "BotMiddle";
 var BOT_RIGHT = "BotRight";
 
-
 function handleClick(areaPos) {
   const xo = count % 2 === 0 ? "url(O.png)" : "url(X.png)";
 
@@ -113,6 +112,5 @@ function resetGame() {
     document.getElementById("resetBtn").style.visibility = "hidden";
     turn.innerText = `Your Turn #${count}`;
     turn.style.color = "red";
-
   }
 }
