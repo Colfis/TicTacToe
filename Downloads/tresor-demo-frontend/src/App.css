@@ -1,0 +1,12 @@
+* {
+  text-align: center;
+}
+
+input {
+  width: 400px;
+  height: 25px;
+}
+
+.textQuery {
+  padding: 10px;
+}
