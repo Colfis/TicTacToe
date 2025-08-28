@@ -27,9 +27,11 @@ const GET_ALBUM = gql`
 
 const Albums = () => {
     console.log("Hi");
-    const [getAlbums, {loading, error, data}] = useLazyQuery(GET_ALBUM);
+    /*const [getAlbums, {loading, error, data}] = useLazyQuery(GET_ALBUM);
     if (loading) return <p>Loading ...</p>;
     if (error) return `Error! ${error.message}`
-};
 
+     */
+};
+*/
 export default Albums;

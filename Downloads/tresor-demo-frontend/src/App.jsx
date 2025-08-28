@@ -1,34 +1,16 @@
-import React from 'react';
-import './App.css'
+import React, {useState} from 'react';
+import './App.css';
 import {gql, useLazyQuery} from "@apollo/client";
+import OverflowCard from "./card.jsx";
+import Grid from '@mui/joy/Grid';
 
-function App() {
-  return (
-    <>
-      <h1 id="title">Tresor Frontend Demo</h1>
-        <form>
-            <div className="JWT">
-                <input id="JWToken" type="text" placeholder="Enter JWT Token Here" required/>
-            </div>
-            <div className="textQuery">
-                <input id="queryString" type="text" placeholder="Enter Search Text here" required/>
-            </div>
-            <div className="Submit">
-                <input type="submit" value="Submit" />
-            </div>
-        </form>
-    </>
-  )
-}
 
+//Album Query
 const GET_ALBUM = gql`
-    query SEARCH {
+    query SEARCH($search_txt: String!) {
         media {
-            # searchSuggests(partialText: "son")
-            search(text: "sommer") {
-                totalCount
+            search(text: $search_txt) {
                 edges {
-                    cursor
                     node {
                         __typename
                         albumId
@@ -39,35 +21,61 @@ const GET_ALBUM = gql`
                         }
                     }
                 }
-                pageInfo {
-                    hasNextPage
-                }
             }
         }
-    }`;
+    }
+`;
 
-const Albums = () => {
+//Albums Functional Component
+export function Albums() {
+    const [queryText, setQueryText] = useState("");
+    const [getResult, {loading, data}] = useLazyQuery(GET_ALBUM);
 
-    console.log("Hi");
-    const [getAlbums, {loading, error, data}] = useLazyQuery(GET_ALBUM);
-    if (loading) return <p>Loading ...</p>;
-    if (error) return `Error! ${error.message}`
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        getResult({variables: {search_txt: queryText}}).catch(console.error);
+    };
+
+    // Extract albums
+    const albumEdges = data?.media?.search?.edges || [];
 
     return (
         <>
             <h1 id="title">Tresor Frontend Demo</h1>
-            <form>
+            <form onSubmit={handleSubmit}>
                 <div className="JWT">
-                    <input id="JWToken" type="text" placeholder="Enter JWT Token Here" required/>
+                    <input id="JWToken" type="text" placeholder="Enter JWT Token Here"/>
                 </div>
                 <div className="textQuery">
-                    <input id="queryString" type="text" placeholder="Enter Search Text here" required/>
+                    <input
+                        id="queryString"
+                        type="text"
+                        placeholder="Enter Search Text here"
+                        required
+                        value={queryText}
+                        onChange={(e) => setQueryText(e.target.value)}
+                    />
                 </div>
                 <div className="Submit">
-                    <input type="submit" value="Submit" />
+                    <input type="submit" value="Submit"/>
                 </div>
             </form>
-        </>)
-};
 
-export default Albums;
+            {loading && <p>Loading ...</p>}
+
+            <div className="album-list">
+                <Grid container>
+                    {albumEdges.map(({node}) => {
+                        const src = node?.previewPicture?.image?.src;
+                        if (!src) return null;
+                        return (
+                            <Grid Item xs={3} sm={3}>
+                                <OverflowCard key={node.albumId} link={src} title={node.albumId}/>
+                            </Grid>
+                        );
+                    })}
+                </Grid>
+            </div>
+        </>
+    );
+}
