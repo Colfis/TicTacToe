@@ -1,4 +1,3 @@
-import React, {useState} from 'react';
 import './App.css';
 import {gql, useLazyQuery} from "@apollo/client";
 import OverflowCard from "./card.jsx";
@@ -7,70 +6,119 @@ import Grid from '@mui/joy/Grid';
 
 //Album Query
 const GET_ALBUM = gql`
-    query SEARCH($search_txt: String!) {
+    query SEARCH($text : String!) {
         media {
-            search(text: $search_txt) {
-                edges {
-                    node {
-                        __typename
-                        albumId
-                        previewPicture {
-                            image {
-                                src
-                            }
-                        }
-                    }
-                }
+            search(text: $text) {
+                ...AlbumList
             }
+        }
+    }
+
+    fragment AlbumList on AlbumList {
+        totalCount
+        edges {
+            node {
+                ...Album
+            }
+        }
+    }
+
+    fragment Album on AlbumInterface {
+        userId
+        albumId
+        status {
+            status
+        }
+        thumbnail {
+            src
+            fsk
+        }
+    }
+
+`;
+
+
+const GET_SUGGESTS = gql`
+    query SEARCH ($search_txt: String!){
+        media {
+            searchSuggests(partialText: $search_txt)
         }
     }
 `;
 
+
 //Albums Functional Component
 export function Albums() {
-    const [queryText, setQueryText] = useState("");
-    const [getResult, {loading, data}] = useLazyQuery(GET_ALBUM);
+    const [getResult, {loading: loadingAlbum, data: albumData, error}] = useLazyQuery(GET_ALBUM, {
+        fetchPolicy: "no-cache"
+    });
+    const [getSuggest, {loading: loadingSuggest, data: suggestData}] = useLazyQuery(GET_SUGGESTS);
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        getResult({variables: {search_txt: queryText}}).catch(console.error);
+        const queryStr = document.getElementById("queryString").value;
+        getResult({variables: {text: queryStr}});
     };
 
+    const handleChange = (e) => {
+        getSuggest({variables: {search_txt: e.target.value}});
+    }
+
+    const suggestions = suggestData?.media?.searchSuggests || []
+
     // Extract albums
-    const albumEdges = data?.media?.search?.edges || [];
+    const albumEdges = albumData?.media?.search?.edges || [];
 
     return (
         <>
             <h1 id="title">Tresor Frontend Demo</h1>
             <form onSubmit={handleSubmit}>
                 <div className="JWT">
-                    <input id="JWToken" type="text" placeholder="Enter JWT Token Here"/>
+                    <input
+                        id="JWToken"
+                        type="text"
+                        placeholder="Enter JWT Token Here"
+                    />
                 </div>
                 <div className="textQuery">
                     <input
+                        autoComplete="off"
+                        list="AlbumChoice"
                         id="queryString"
                         type="text"
+                        name="album-choice"
                         placeholder="Enter Search Text here"
                         required
-                        value={queryText}
-                        onChange={(e) => setQueryText(e.target.value)}
+                        onChange={(e) => handleChange(e)}
                     />
+                    <datalist id="AlbumChoice">
+                        {suggestData &&
+                            suggestions.map((item, index) => (
+                                <option key={index} value={item}></option>
+                            ))
+                        }
+                    </datalist>
+                </div>
+                <div className="dropdown">
+
                 </div>
                 <div className="Submit">
-                    <input type="submit" value="Submit"/>
+                    <input id="submit" type="submit" value="Submit"/>
                 </div>
             </form>
 
-            {loading && <p>Loading ...</p>}
-
+            {loadingAlbum && <p>Loading ...</p>}
+            {error && <p>{error}</p>}
             <div className="album-list">
-                <Grid container>
+                <Grid container spacing={3}>
                     {albumEdges.map(({node}) => {
-                        const src = node?.previewPicture?.image?.src;
-                        if (!src) return null;
+                        const albumId = node.albumId;
+                        const fsk = node?.thumbnail?.fsk.toUpperCase() || "";
+                        const src = node.thumbnail ? node.thumbnail.src : "";
+                        const UID = node?.userId || "";
                         return (
-                            <Grid Item xs={3} sm={3}>
-                                <OverflowCard key={node.albumId} link={src} title={node.albumId}/>
+                            <Grid item key={albumId} xs={4} sm={4} md={2}>
+                                <OverflowCard key={albumId} link={src} title={`UID:${UID} AID:${albumId} ${fsk}`}/>
                             </Grid>
                         );
                     })}
